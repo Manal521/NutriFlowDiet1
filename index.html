@@ -1,0 +1,880 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NutriFlow | Your Health Journey</title>
+    <link rel="icon" type="image/x-icon" href="./nutriflow-favicon.png">
+    
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+    <main id="welcome" class="welcome-container">
+
+        <section class="welcome-content">
+
+            <div class="tagline">
+                YOUR PERSONAL HEALTH COMPANION
+            </div>
+
+            <h1>
+                Transform Your
+                <span>Health Journey.</span>
+            </h1>
+
+            <p class="description">
+                Build healthier habits, track your progress,
+                and achieve your personal fitness goals with
+                a diet plan designed around you.
+            </p>
+
+            <button id="startButton" class="start-button">
+                Get Started
+                <span>→</span>
+            </button>
+
+            <p class="small-text">
+                Your journey. Your pace. Your transformation.
+            </p>
+
+        </section>
+
+
+        <section class="welcome-visual">
+
+            <div class="glow-circle"></div>
+
+            <div class="nutrition-card">
+
+                <div class="card-icon">
+                   <img src="./nutriflow-favicon.png" alt="NutriFlow Logo">
+                </div>
+
+                <h2>Healthy Living</h2>
+
+                <p>
+                    Small steps today.
+                    A healthier tomorrow.
+                </p>
+
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+
+                <span class="progress-label">
+                    YOUR JOURNEY STARTS HERE
+                </span>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- AUTHENTICATION SECTION -->
+<section id="authSection" class="auth-section">
+
+    <div class="auth-card">
+
+        <h1>Welcome to NutriFlow</h1>
+        <p>Your personal health journey starts here.</p>
+
+        <div class="auth-tabs">
+            <button id="loginTab" class="active">Login</button>
+            <button id="signupTab">Sign Up</button>
+        </div>
+
+        <form id="authForm">
+
+            <div id="nameField" style="display: none;">
+                <label>Full Name</label>
+                <input type="text" id="authName"
+                       placeholder="Enter your name">
+            </div>
+
+            <label>Email Address</label>
+            <input type="email" id="authEmail"
+                   placeholder="Enter your email" required>
+
+        <label>Password</label>
+
+        <div class="password-wrapper">
+            <input type="password" id="authPassword"
+                    placeholder="Enter your password" required>
+
+    <button type="button" id="togglePassword" class="password-toggle">
+        <i data-lucide="eye"></i>
+    </button>
+</div>
+
+            <button type="submit" id="authSubmit">
+                Login
+            </button>
+
+        </form>
+
+        <button id="googleLogin" type="button">
+            Continue with Google
+        </button>
+
+        <button id="forgotPassword" type="button">
+            Forgot Password?
+        </button>
+
+        <p id="authMessage"></p>
+
+    </div>
+
+</section>
+
+<!-- NUTRIFLOW ONBOARDING -->
+
+<section id="onboarding" class="onboarding">
+
+    <div class="onboarding-card">
+
+        <div class="onboarding-header">
+            <h2 class="onboarding-logo">
+                <img src="./nutriflow-favicon.png" alt="NutriFlow Logo">
+                NutriFlow
+            </h2>
+           
+        </div>
+
+        <div class="progress-track">
+            <div id="progressBar"></div>
+        </div>
+
+        <div class="question-area">
+
+    <p id="stepCount">STEP 1 OF 1</p>
+
+    <div class="question-icon" id="questionIcon">
+        👋
+    </div>
+
+            <h1 id="questionTitle">
+                What's your name?
+            </h1>
+
+            <p id="questionDescription">
+                Let's get to know you before we begin.
+            </p>
+
+            <div id="answerArea"></div>
+
+        </div>
+
+        <div class="navigation-buttons">
+
+            <button id="backButton" type="button">
+                ← Back
+            </button>
+
+            <button id="continueButton" type="button">
+                Continue →
+            </button>
+
+        </div>
+
+        <p class="privacy-note">
+            Your personal journey starts here.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- NUTRIFLOW DASHBOARD -->
+
+<section id="dashboard" class="dashboard">
+
+    
+<!-- DASHBOARD SIDEBAR -->
+<aside class="dashboard-sidebar">
+
+    <div class="sidebar-logo">
+       <img src="./nutriflow-favicon.png" alt="NutriFlow Logo">
+       <span>NutriFlow</span>
+    </div>
+
+    <p class="sidebar-label">MENU</p>
+
+    <nav class="sidebar-nav">
+
+        <button class="sidebar-link active" data-page="dashboardHome">
+            <i data-lucide="layout-dashboard"></i>
+            Dashboard
+        </button>
+
+        <button class="sidebar-link" data-page="nutritionPage">
+            <i data-lucide="chart-pie"></i>
+            Nutrition
+        </button>
+
+        <button class="sidebar-link" data-page="workoutsPage">
+            <i data-lucide="dumbbell"></i>
+            Workouts
+        </button>
+
+        <button class="sidebar-link" data-page="progressPage">
+            <i data-lucide="chart-no-axes-combined"></i>
+            Progress
+        </button>
+
+        <button class="sidebar-link" data-page="hydrationPage">
+            <i data-lucide="droplet"></i>
+            Hydration
+        </button>
+
+        <button class="sidebar-link" data-page="profilePage">
+            <i data-lucide="user-round"></i>
+            My Profile
+        </button>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+        <p>Your journey. Your pace.</p>
+    </div>
+
+</aside>
+
+
+    <div class="dashboard-main">
+
+    <div id="dashboardHome" class="dashboard-page active">
+
+    <div class="dashboard-header">
+
+        <div>
+            <p class="dashboard-greeting">YOUR PERSONAL DASHBOARD</p>
+            <h1>Welcome back, <span id="dashboardName">User</span>! 🌿</h1>
+            <p>Let's make today a healthier day.</p>
+        </div>
+
+    </div>
+
+
+    <!-- DAILY SUMMARY -->
+
+<div class="dashboard-summary">
+
+    <div class="summary-card">
+        <div class="summary-icon calories-icon">
+            <i data-lucide="flame"></i>
+        </div>
+        <h3>Calories</h3>
+        <h2 id="summaryCalories">0 <small>/ 2000 kcal</small></h2>
+    </div>
+
+    <div class="summary-card">
+        <div class="summary-icon protein-icon">
+            <i data-lucide="beef"></i>
+        </div>
+        <h3>Protein</h3>
+        <h2 id="summaryProtein">0 <small>/ 100 g</small></h2>
+    </div>
+
+    <div class="summary-card">
+        <div class="summary-icon carbs-icon">
+            <i data-lucide="wheat"></i>
+        </div>
+        <h3>Carbs</h3>
+        <h2 id="summaryCarbs">0 <small>/ 200 g</small></h2>
+    </div>
+
+    <div class="summary-card">
+        <div class="summary-icon fats-icon">
+            <i data-lucide="droplet"></i>
+        </div>
+        <h3>Fats</h3>
+        <h2 id="summaryFats">0 <small>/ 60 g</small></h2>
+    </div>
+
+</div>
+
+<!-- BMI & CALORIE CALCULATOR -->
+
+<div class="dashboard-section calculator-section">
+
+    <div class="section-heading">
+        <div>
+            <p>UNDERSTAND YOUR BODY</p>
+            <h2>BMI & Daily Calories</h2>
+        </div>
+    </div>
+
+    <div class="calculator-card">
+
+        <div class="activity-field">
+            <label for="activityLevel">Your Activity Level</label>
+
+            <select id="activityLevel">
+                <option value="1.2">Sedentary — Little or no exercise</option>
+                <option value="1.375">Lightly Active — 1–3 days/week</option>
+                <option value="1.55">Moderately Active — 3–5 days/week</option>
+                <option value="1.725">Very Active — 6–7 days/week</option>
+                <option value="1.9">Extra Active — Very intense activity</option>
+            </select>
+        </div>
+
+        <!-- RESULTS: SHOW AFTER CALCULATION -->
+
+        <div id="healthResults" class="health-results">
+
+            <div class="result-item">
+                <span>Your BMI</span>
+                <h2 id="bmiValue">--</h2>
+                <p id="bmiCategory">Not calculated</p>
+            </div>
+
+            <div class="result-item">
+                <span>Daily Calories</span>
+                <h2 id="calorieValue">--</h2>
+                <p>Estimated kcal / day</p>
+            </div>
+
+            <div class="result-item">
+                <span>Daily Energy (BMR)</span>
+                <h2 id="bmrValue">--</h2>
+                <p>Estimated kcal / day at rest</p>
+            </div>
+
+            <p id="healthNote" class="health-note">
+                Your results will appear here.
+            </p>
+
+        </div>
+
+        <button type="button" id="calculateHealth">
+            Calculate My Results →
+        </button>
+
+    </div>
+
+</div>
+</div>
+
+<!-- NUTRITION PAGE -->
+
+<div id="nutritionPage" class="dashboard-page">
+
+    <!-- PAGE HEADING -->
+    <div class="section-heading page-title">
+        <div>
+            <p>YOUR PERSONALIZED MEALS</p>
+            <h2>Today's Diet Plan</h2>
+        </div>
+    </div>
+
+
+    <!-- PERSONALIZED DIET PLAN -->
+
+    <div class="dashboard-section diet-section">
+
+        <div class="diet-intro">
+            <div>
+                <h3>Your daily nutrition starts here.</h3>
+                <p>
+                    A meal plan designed around your personal health goal.
+                </p>
+            </div>
+
+            <button type="button" id="generateDiet">
+                Generate My Diet Plan →
+            </button>
+        </div>
+
+
+        <!-- DAILY CALORIE TARGET -->
+
+        <div id="dietTarget" class="diet-target">
+            Your daily calorie target will appear here.
+        </div>
+
+
+        <!-- MEAL PLAN CONTAINER -->
+
+        <div id="dietPlanContainer" class="diet-grid">
+
+            <p class="diet-placeholder">
+                Click "Generate My Diet Plan" to create your personalized meals.
+            </p>
+
+        </div>
+
+
+        <!-- NUTRITION DISCLAIMER -->
+
+        <p class="diet-disclaimer">
+            Nutrition values are estimates. Adjust portions and food choices
+            according to your needs and consult a qualified dietitian for
+            individualized medical nutrition advice.
+        </p>
+
+    </div>
+
+</div>
+
+<!-- END NUTRITION PAGE -->
+    <!-- HYDRATION PAGE -->
+<div id="hydrationPage" class="dashboard-page">
+
+    <!-- DAILY WATER TRACKER -->
+    <div class="dashboard-section water-section">
+
+        <div class="section-heading">
+            <div>
+                <p>STAY HYDRATED</p>
+                <h2>Daily Water Intake</h2>
+            </div>
+            <i data-lucide="droplets"></i>
+        </div>
+
+        <div class="water-card">
+
+            <div class="water-icon">
+                <i data-lucide="droplet"></i>
+            </div>
+
+            <h3>Keep Your Body Hydrated</h3>
+
+            <p class="water-description">
+                Track your daily water intake and build a healthy habit.
+            </p>
+
+            <div class="water-count">
+                <strong id="waterGlasses">0</strong>
+                <span>/ 8 glasses</span>
+            </div>
+
+            <p id="waterMilliliters">0 ml / 2000 ml</p>
+
+            <div class="water-progress-track">
+                <div id="waterProgressBar"></div>
+            </div>
+
+            <p id="waterRemaining" class="water-remaining">
+                8 glasses remaining today.
+            </p>
+
+            <div class="water-buttons">
+
+                <button type="button" id="removeWater">
+                    <i data-lucide="minus"></i>
+                    Remove Glass
+                </button>
+
+                <button type="button" id="addWater">
+                    <i data-lucide="plus"></i>
+                    Add Glass
+                </button>
+
+            </div>
+
+            <p class="water-note">
+                1 glass = 250 ml
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- END HYDRATION PAGE -->
+<!-- WORKOUTS PAGE -->
+
+<div id="workoutsPage" class="dashboard-page">
+
+    <!-- PAGE HEADING - OUTSIDE WHITE BOX -->
+    <div class="section-heading page-title">
+        <div>
+            <p>YOUR WORKOUTS</p>
+            <h2>Your Fitness Journey</h2>
+        </div>
+    </div>
+
+    <div class="dashboard-section workout-section">
+
+        <!-- WORKOUT INTRO -->
+        <div class="workout-intro">
+            <h3>Build Healthy Habits</h3>
+            <p id="workoutIntroText">
+                Personalized home workouts designed around your fitness goals,
+                experience and personal profile.
+            </p>
+        </div>
+
+        <!-- DAY SELECTOR -->
+        <div class="workout-day-selector">
+
+            <div class="workout-selector-heading">
+                <div>
+                    <p>YOUR WEEKLY PLAN</p>
+                    <h3>Choose Your Workout Day</h3>
+                </div>
+                <span>7-Day Schedule</span>
+            </div>
+
+            <div id="workoutWeekDays" class="workout-week-days">
+                <!-- Day buttons generated by JavaScript -->
+            </div>
+
+        </div>
+
+        <!-- SELECTED DAY WORKOUT -->
+        <div class="workout-day-content">
+
+            <div class="workout-day-heading">
+
+                <div>
+                    <p id="workoutDayLabel">DAY 1</p>
+                    <h3 id="workoutDayTitle">Upper Body</h3>
+                    <p id="workoutDayNote">Let's get moving!</p>
+                </div>
+
+                <span id="workoutDayDuration">0 min</span>
+
+            </div>
+
+            <!-- 3D TRAINER -->
+            <div id="workoutTrainerArea" class="workout-trainer-area">
+
+                <div class="trainer-heading">
+                    <h3>Meet Your 3D Trainer</h3>
+                    <p>Watch your trainer demonstrate each exercise.</p>
+                </div>
+
+                <div id="trainer3DCanvas">
+                    <p>Loading your 3D trainer...</p>
+                </div>
+
+                <div id="trainerExerciseInfo">
+                    <h4 id="trainerExerciseName">Your Workout</h4>
+                    <p id="trainerExerciseInstructions">
+                        Your exercise demonstration will appear here.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- SELECTED DAY EXERCISES -->
+            <div id="workoutExerciseGrid" class="workout-exercise-grid">
+                <!-- Only selected day's exercises appear here -->
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- END WORKOUTS PAGE -->
+
+<!-- PROGRESS PAGE -->
+
+<div id="progressPage" class="dashboard-page">
+
+    <!-- PAGE HEADING -->
+
+    <div class="section-heading page-title">
+        <div>
+            <p>TRACK YOUR DAILY GOALS</p>
+            <h2>Daily Nutrition Progress</h2>
+        </div>
+    </div>
+
+
+<!-- DAILY NUTRITION TRACKER -->
+
+<div class="dashboard-section nutrition-tracker">
+
+    <div class="nutrition-progress-item">
+        <div class="progress-heading">
+            <span>
+                <i data-lucide="flame"></i>
+                Calories
+            </span>
+            <strong id="caloriesProgressText">0 / 2000 kcal</strong>
+        </div>
+
+        <div class="progress-track">
+            <div id="caloriesProgressBar"></div>
+        </div>
+    </div>
+
+    <div class="nutrition-progress-item">
+        <div class="progress-heading">
+            <span>
+                <i data-lucide="beef"></i>
+                Protein
+            </span>
+            <strong id="proteinProgressText">0 / 100 g</strong>
+        </div>
+
+        <div class="progress-track">
+            <div id="proteinProgressBar"></div>
+        </div>
+    </div>
+
+    <div class="nutrition-progress-item">
+        <div class="progress-heading">
+            <span>
+                <i data-lucide="wheat"></i>
+                Carbs
+            </span>
+            <strong id="carbsProgressText">0 / 200 g</strong>
+        </div>
+
+        <div class="progress-track">
+            <div id="carbsProgressBar"></div>
+        </div>
+    </div>
+
+    <div class="nutrition-progress-item">
+        <div class="progress-heading">
+            <span>
+                <i data-lucide="droplet"></i>
+                Fats
+            </span>
+            <strong id="fatsProgressText">0 / 60 g</strong>
+        </div>
+
+        <div class="progress-track">
+            <div id="fatsProgressBar"></div>
+        </div>
+    </div>
+
+    <p id="remainingCalories" class="remaining-calories">
+        Generate your diet plan to see your remaining calories.
+    </p>
+
+</div>
+
+<!-- WORKOUT PROGRESS -->
+
+<div class="dashboard-section nutrition-tracker workout-tracker">
+
+    <div class="section-heading">
+        <div>
+            <p>YOUR FITNESS JOURNEY</p>
+            <h2>Workout Progress</h2>
+        </div>
+    </div>
+
+    <div class="nutrition-progress-item">
+
+        <div class="progress-heading">
+            <span>
+                <i data-lucide="dumbbell"></i>
+                Workouts Completed
+            </span>
+
+            <strong>
+                <span id="completedWorkoutCount">0</span> Workouts
+            </strong>
+        </div>
+
+        <div class="progress-track workout-progress-bar">
+            <div id="workoutProgressBar"></div>
+        </div>
+
+        <p id="workoutProgressText">
+            Complete today's workout to track your progress.
+        </p>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- END PROGRESS PAGE -->
+
+<!-- PROFILE PAGE -->
+<div id="profilePage" class="dashboard-page">
+
+    <!-- PAGE HEADING - OUTSIDE WHITE BOX -->
+    <div class="section-heading page-title">
+        <div>
+            <p>PERSONAL INFORMATION</p>
+            <h2>My Profile</h2>
+            <span>Manage and view your personal health information.</span>
+        </div>
+    </div>
+
+   
+
+        <!-- PROFILE HEADER -->
+        <div class="profile-header-card">
+            <div class="profile-avatar">
+                <i data-lucide="user-round"></i>
+            </div>
+
+            <div class="profile-header-info">
+                <h3 id="profileName">Loading...</h3>
+                <p id="profileEmail">Email address</p>
+                <span id="profileGoalBadge">Fitness Goal</span>
+            </div>
+        </div>
+
+        <!-- BASIC INFORMATION -->
+        <div class="profile-info-card">
+
+            <div class="profile-card-heading">
+                <i data-lucide="user-round"></i>
+                <h3>Basic Information</h3>
+            </div>
+
+            <div class="profile-details-grid">
+
+                <div class="profile-detail">
+                    <span>Full Name</span>
+                    <strong id="profileFullName">—</strong>
+                </div>
+
+                <div class="profile-detail">
+                    <span>Gender</span>
+                    <strong id="profileGender">—</strong>
+                </div>
+
+                <div class="profile-detail">
+                    <span>Age</span>
+                    <strong id="profileAge">—</strong>
+                </div>
+
+                <div class="profile-detail">
+                    <span>Height</span>
+                    <strong id="profileHeight">—</strong>
+                </div>
+
+                <div class="profile-detail">
+                    <span>Current Weight</span>
+                    <strong id="profileWeight">—</strong>
+                </div>
+
+                <div class="profile-detail">
+                    <span>Target Weight</span>
+                    <strong id="profileGoalWeight">—</strong>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- FITNESS INFORMATION -->
+        <div class="profile-info-card">
+
+            <div class="profile-card-heading">
+                <i data-lucide="activity"></i>
+                <h3>Fitness Information</h3>
+            </div>
+
+            <div class="profile-details-grid">
+
+                <div class="profile-detail">
+                    <span>Fitness Goal</span>
+                    <strong id="profileGoal">—</strong>
+                </div>
+
+                <div class="profile-detail">
+                    <span>Activity Level</span>
+                    <strong id="profileActivity">—</strong>
+                </div>
+
+                <div class="profile-detail">
+                    <span>Fitness Experience</span>
+                    <strong id="profileExperience">—</strong>
+                </div>
+
+                <div class="profile-detail">
+                    <span>Goal Timeline</span>
+                    <strong id="profileTimeline">—</strong>
+                </div>
+
+            </div>
+
+            <div class="profile-detail profile-full-detail">
+                <span>Your Motivation</span>
+                <strong id="profileMotivation">—</strong>
+            </div>
+
+        </div>
+
+        <!-- HEALTH INFORMATION -->
+<div class="profile-info-card">
+
+    <div class="profile-card-heading">
+        <i data-lucide="heart-pulse"></i>
+        <h3>Health Information</h3>
+    </div>
+
+    <div class="profile-detail profile-full-detail">
+        <span>Health Conditions</span>
+        <strong id="profileHealth">—</strong>
+    </div>
+
+    <div class="profile-detail profile-full-detail">
+        <span>Food Preference</span>
+        <strong id="profileFoodPreference">—</strong>
+    </div>
+
+    <div class="profile-detail profile-full-detail">
+        <span>Food Allergies</span>
+        <strong id="profileAllergies">—</strong>
+    </div>
+
+</div>
+
+<!-- ACCOUNT SETTINGS -->
+<div class="profile-info-card account-settings-card">
+
+    <div class="profile-card-heading">
+        <i data-lucide="settings"></i>
+        <h3>Account Settings</h3>
+    </div>
+
+ 
+
+    <div class="account-logout-row">
+
+        <div class="account-logout-info">
+            <strong>Log Out</strong>
+            <p>Securely sign out of your NutriFlow account.</p>
+        </div>
+
+        <button
+            type="button"
+            id="dashboardLogout"
+            class="profile-logout-button"
+        >
+            <i data-lucide="log-out"></i>
+            Log Out
+        </button>
+
+    </div>
+
+</div>
+
+</div>
+</div>
+    </div> <!-- DASHBOARD MAIN -->
+
+    <!-- PROFESSIONAL FOOTER -->
+    <footer class="nutriflow-footer">
+        <p>© 2026 NutriFlow. All rights reserved.</p>
+    </footer>
+
+</section> <!-- DASHBOARD -->
+
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
